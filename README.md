@@ -1,13 +1,13 @@
-# anchor-amm-frontend
+# Anchor AMM Frontend
 
-This is a React/Vite app containing:
+A modern React/Vite application for a Solana-based AMM (Automated Market Maker) with:
 
-- Tailwind and Shadcn UI for styling
-- [Gill](https://gill.site/) Solana SDK
-- Shadcn [Wallet UI](https://registry.wallet-ui.dev) components
-- A basic Anchorammfrontend Solana program written in Anchor
-- [codama](https://github.com/codama-idl/codama) to generate a JS sdk for the program
-- UI components for interacting with the Anchorammfrontend program using the Anchor generated client
+- **Tailwind CSS** and **Shadcn UI** for beautiful, customizable styling
+- **[Gill](https://gill.site/)** Solana SDK for seamless blockchain interactions
+- **Shadcn [Wallet UI](https://registry.wallet-ui.dev)** components for wallet connectivity
+- Anchor-based Solana program for AMM functionality
+- **[Codama](https://github.com/codama-idl/codama)** for automatic TypeScript client generation
+- Pre-built UI components for program interaction
 
 ## Getting Started
 
@@ -22,7 +22,7 @@ npx create-solana-dapp@latest -t gh:solana-foundation/templates/gill/anchor-amm-
 #### Install Dependencies
 
 ```shell
-npm install
+pnpm install
 ```
 
 ## Apps
@@ -34,44 +34,44 @@ This is a Solana program written in Rust using the Anchor framework.
 #### Commands
 
 You can use any normal anchor commands. Either move to the `anchor` directory and run the `anchor` command or prefix the
-command with `npm`, eg: `npm run anchor`.
+command with `pnpm`, eg: `pnpm run anchor`.
 
 #### Sync the program id:
 
 Running this command will create a new keypair in the `anchor/target/deploy` directory and save the address to the
 Anchor config file and update the `declare_id!` macro in the `./src/lib.rs` file of the program. This will also update
-the constant in the `anchor/src/anchorammfrontend-exports.ts` file.
+the constant in the anchor exports TypeScript file.
 
 ```shell
-npm run setup
+pnpm run setup
 ```
 
 ```shell
-npm run anchor keys sync
+pnpm run anchor keys sync
 ```
 
 #### Build the program:
 
 ```shell
-npm run anchor-build
+pnpm run anchor-build
 ```
 
 #### Start the test validator with the program deployed:
 
 ```shell
-npm run anchor-localnet
+pnpm run anchor-localnet
 ```
 
 #### Run the tests
 
 ```shell
-npm run anchor-test
+pnpm run anchor-test
 ```
 
 #### Deploy to Devnet
 
 ```shell
-npm run anchor deploy --provider.cluster devnet
+pnpm run anchor deploy --provider.cluster devnet
 ```
 
 ### web
@@ -83,11 +83,11 @@ This is a React app that uses the Anchor generated client to interact with the S
 Start the app
 
 ```shell
-npm run dev
+pnpm run dev
 ```
 
 Build the app
 
 ```shell
-npm run build
+pnpm run build
 ```

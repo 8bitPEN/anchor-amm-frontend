@@ -23,6 +23,7 @@
     "baseUrl": ".",
     "paths": {
       "@project/anchor": ["anchor/src"],
+      "@project/amm": ["program-client"],
       "@/*": ["./src/*"]
     }
   },

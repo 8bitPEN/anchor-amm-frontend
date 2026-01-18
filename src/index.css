@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import '@wallet-ui/tailwind/index.css';
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
@@ -75,6 +75,23 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Cyberpunk Theme - Neo-Tokyo Terminal */
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  /* Cyberpunk Colors (RGB for Tailwind) */
+  --cyber-bg-deep: 8 10 15;
+  --cyber-bg-card: 15 18 25;
+  --cyber-bg-elevated: 20 24 32;
+  --neon-green: 0 255 170;
+  --neon-pink: 255 0 110;
+  --neon-red: 255 20 60;
+  --neon-cyan: 0 230 255;
+  --neon-purple: 180 50 255;
+  --neon-violet: 168 85 247;
+  --neon-orange: 249 115 22;
 }
 
 .dark {
@@ -126,12 +143,6 @@
   }
 }
 
-.wallet-adapter-button-trigger {
-  height: auto !important;
-  @apply !border !bg-background !shadow-xs hover:!bg-accent !text-accent-foreground hover:!text-accent-foreground dark:!bg-input/30 !border-input/10 dark:!border-input dark:hover:!bg-input/50;
-  @apply !px-2 !py-[6px] !rounded-md !text-sm !font-semibold !shadow-sm !transition-all;
-}
-
 @keyframes gradient-shift {
   0%, 100% {
     background-position: 0% 50%;
@@ -163,6 +174,71 @@
   }
 }
 
+/* Cyberpunk Animations */
+@keyframes scanline {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes glitch {
+  0%, 100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    transform: translate(-2px, 0);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: translate(2px, 0);
+    filter: hue-rotate(180deg);
+  }
+  60% {
+    transform: translate(-1px, 0);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translate(1px, 0);
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes data-stream {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+@keyframes typing-glow {
+  0%, 100% {
+    box-shadow: 0 0 0px rgba(0, 255, 170, 0);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.5);
+  }
+}
+
 .animate-gradient {
   animation: gradient-shift 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
   background-size: 200% 200%;
@@ -176,6 +252,23 @@
   animation: glow-pulse 3s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
 }
 
+.animate-scanline {
+  will-change: transform;
+  animation: scanline 8s linear infinite;
+}
+
+.animate-glitch {
+  animation: glitch 0.3s ease-in-out;
+}
+
+.animate-data-stream {
+  animation: data-stream 2s ease-in-out infinite;
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
 .transition-spring {
   transition-property: transform, opacity, box-shadow, border-color;
   transition-duration: 300ms;
@@ -186,4 +279,91 @@
   transition-property: transform, opacity, box-shadow;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Cyberpunk utility classes */
+.font-mono-cyber {
+  font-family: var(--font-mono);
+}
+
+.font-display-cyber {
+  font-family: var(--font-display);
+}
+
+.font-body-cyber {
+  font-family: var(--font-body);
+}
+
+/* Performance-optimized glow animations using opacity instead of box-shadow */
+@keyframes glow-opacity {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-glow-opacity {
+  animation: glow-opacity 3s ease-in-out infinite;
+}
+
+/* Mode tab active glow - uses pseudo-element with opacity animation instead of box-shadow */
+.mode-tab-active-pink {
+  position: relative;
+}
+.mode-tab-active-pink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 25px rgba(255, 0, 110, 0.6);
+  animation: glow-opacity 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mode-tab-active-green {
+  position: relative;
+}
+.mode-tab-active-green::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 25px rgba(0, 255, 170, 0.6);
+  animation: glow-opacity 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mode-tab-active-violet {
+  position: relative;
+}
+.mode-tab-active-violet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+  animation: glow-opacity 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mode-tab-active-orange {
+  position: relative;
+}
+.mode-tab-active-orange::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 25px rgba(249, 115, 22, 0.6);
+  animation: glow-opacity 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scanline,
+  .animate-glitch,
+  .animate-data-stream,
+  .animate-neon-pulse,
+  .animate-glow-opacity,
+  .mode-tab-active-pink::after,
+  .mode-tab-active-green::after,
+  .mode-tab-active-violet::after,
+  .mode-tab-active-orange::after {
+    animation: none !important;
+  }
 }
